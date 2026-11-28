@@ -192,7 +192,8 @@ form input:focus,form textarea:focus{outline:none;border-color:#fff}
 .pj-bar b{font-size:14px;font-weight:600}
 .close{border:1.5px solid var(--ink);background:#fff;border-radius:99px;padding:8px 16px;font-weight:600;min-height:40px}
 .pj-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,70px);padding-top:clamp(34px,5vw,70px);padding-bottom:40px;align-items:start}
-.pj-head .h1{font-weight:900;font-size:clamp(52px,8.4vw,130px);letter-spacing:-.055em;line-height:.9}
+.pj-head>div{container-type:inline-size}
+.pj-head .h1{font-weight:900;font-size:clamp(52px,8.4vw,130px);font-size:clamp(44px,15.5cqi,130px);letter-spacing:-.055em;line-height:.9}
 .pj-head .lead{font-weight:700;font-style:italic;font-size:clamp(18px,1.6vw,21px);line-height:1.4;margin:26px 0 14px;max-width:46ch}
 .pj-head p{max-width:56ch;margin:0;color:#2b2b2b}
 .ficha{position:relative;border:1.5px solid var(--ink);border-radius:4px;padding:44px 24px 20px;margin-top:64px}
