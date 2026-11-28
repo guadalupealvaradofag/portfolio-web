@@ -93,7 +93,6 @@ export default function Contact() {
           <span suppressHydrationWarning>
             © {new Date().getFullYear()} {site.name} · {site.role}
           </span>
-          <span>Portfolio de diseño · Cátedra de Editorial</span>
           <a href="#inicio">↑ Arriba</a>
         </div>
       </footer>
