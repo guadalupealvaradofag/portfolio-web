@@ -1,0 +1,15 @@
+# dependencias
+/node_modules
+
+# Next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# sistema
+.DS_Store
+Thumbs.db
+.vercel
+.env*
+npm-debug.log*
