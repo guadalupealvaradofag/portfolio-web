@@ -37,6 +37,8 @@ export type GalleryBlock =
     }
   /** Video: `src` = archivo en /public (se reproduce en la página); `href` = link externo. */
   | { type: 'video'; poster: string; src?: string; href?: string; title?: string }
+  /** Revista para hojear con animación. `pages` en orden: tapa, interiores…, contratapa. */
+  | { type: 'book'; caption?: string; pages: string[] }
   /** Selector de variantes (ej: sabores) con frente y dorso. */
   | {
       type: 'flavors';
@@ -104,16 +106,9 @@ export const projects: Project[] = [
     tools: ['Illustrator', 'Photoshop', 'InDesign'],
     gallery: [
       {
-        type: 'slider',
-        variant: 'spread',
+        type: 'book',
         caption: 'Hojeá el suplemento',
-        items: [
-          { src: p('ma-tapa'), caption: 'Tapa y contratapa' },
-          { src: p('ma-02'), caption: 'Págs. 02-03' },
-          { src: p('ma-06'), caption: 'Págs. 06-07' },
-          { src: p('ma-08'), caption: 'Págs. 08-09' },
-          { src: p('ma-10'), caption: 'Págs. 10-11' },
-        ],
+        pages: Array.from({ length: 12 }, (_, k) => p(`ma-libro-${String(k + 1).padStart(2, '0')}`)),
       },
       { type: 'image', src: p('ma-portada'), caption: 'Imagen ilustrativa' },
     ],
