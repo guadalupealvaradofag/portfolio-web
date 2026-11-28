@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useRef, useState } from 'react';
 import type { GalleryBlock } from '@/data/projects';
+import Book from './Book';
 
 type Zoom = (src: string) => void;
 
@@ -168,6 +169,8 @@ export default function Gallery({ blocks, onZoom }: { blocks: GalleryBlock[]; on
             return <Flavors key={i} block={b} />;
           case 'video':
             return <Video key={i} block={b} />;
+          case 'book':
+            return <Book key={i} pages={b.pages} caption={b.caption} />;
           default:
             return null;
         }
