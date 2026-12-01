@@ -44,6 +44,14 @@ export type GalleryBlock =
       account: { name: string; avatar: string };
       posts: { slides: string[]; text?: string }[];
     }
+  /** Posteos de Instagram dentro de un solo celular, para pasar de a uno. */
+  | {
+      type: 'postPlayer';
+      caption?: string;
+      text?: string;
+      account: { name: string; avatar: string };
+      posts: { slides: string[]; text?: string }[];
+    }
   /** Historias de Instagram dentro de un celular, con avance automático. */
   | { type: 'storyPlayer'; caption?: string; text?: string; account: { name: string; avatar: string }; items: string[] }
   /** Revista para hojear con animación. `pages` en orden: tapa, interiores…, contratapa. */
@@ -382,18 +390,16 @@ export const projects: Project[] = [
     gallery: [
       { type: 'image', src: p('corcho-mockup'), caption: 'Mockup' },
       {
-        type: 'instagram',
-        caption: 'Posteos · deslizá los carruseles',
+        type: 'postPlayer',
+        caption: 'Posteos',
+        text: 'Los carruseles del mes en un solo feed: tocá la pantalla o usá las flechas para pasar de slide en slide.',
         account: corcho,
         posts: [
           {
             slides: [1, 2, 3, 4, 5].map((k) => p(`corcho-post-dia-${k}`)),
             text: 'Un día entero en Corcho: del desayuno de las 8 a la pizza con cerveza de la noche.',
           },
-          {
-            slides: [1, 2].map((k) => p(`corcho-post-after-${k}`)),
-            text: 'El after office también es en Corcho.',
-          },
+          { slides: [p('corcho-post-after-1')], text: 'El after office también es en Corcho.' },
           {
             slides: [1, 2].map((k) => p(`corcho-post-findeano-${k}`)),
             text: '¿Dónde festejamos el cierre de año? Obvio en Corcho.',
@@ -430,8 +436,9 @@ export const projects: Project[] = [
     gallery: [
       { type: 'image', src: p('madrina-mockup'), caption: 'Mockup' },
       {
-        type: 'instagram',
-        caption: 'Carruseles · deslizá para ver todos los slides',
+        type: 'postPlayer',
+        caption: 'Posteos',
+        text: 'Una selección de carruseles y posteos en un solo feed: tocá la pantalla o usá las flechas para pasar de slide en slide.',
         account: madrina,
         posts: [
           {
@@ -439,22 +446,15 @@ export const projects: Project[] = [
             text: 'Hay detalles que capaz no buscabas, pero que suman cuando llegás.',
           },
           {
-            slides: [1, 2, 3, 4, 5].map((k) => p(`madrina-post-grupo-${k}`)),
-            text: 'Viajar en grupo también puede ser cómodo.',
-          },
-          {
             slides: [1, 2].map((k) => p(`madrina-post-vacaciones-${k}`)),
             text: '¿Ya pensaste dónde vas a pasar tus vacaciones?',
           },
-        ],
-      },
-      {
-        type: 'instagram',
-        caption: 'Posteos individuales',
-        account: madrina,
-        posts: [
           { slides: [p('madrina-post-todolisto')], text: 'Todo listo para tu estadía.' },
           { slides: [p('madrina-post-todo')], text: 'Esto es todo lo que necesitás.' },
+          {
+            slides: [p('madrina-post-grupo-1'), p('madrina-post-grupo-5')],
+            text: 'Viajar en grupo también puede ser cómodo.',
+          },
         ],
       },
       {
