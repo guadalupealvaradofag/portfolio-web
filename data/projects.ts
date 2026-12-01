@@ -37,6 +37,15 @@ export type GalleryBlock =
     }
   /** Video: `src` = archivo en /public (se reproduce en la página); `href` = link externo. */
   | { type: 'video'; poster: string; src?: string; href?: string; title?: string }
+  /** Posteos de Instagram (con carrusel para deslizar). */
+  | {
+      type: 'instagram';
+      caption?: string;
+      account: { name: string; avatar: string };
+      posts: { slides: string[]; text?: string }[];
+    }
+  /** Historias de Instagram dentro de un celular, con avance automático. */
+  | { type: 'storyPlayer'; caption?: string; text?: string; account: { name: string; avatar: string }; items: string[] }
   /** Revista para hojear con animación. `pages` en orden: tapa, interiores…, contratapa. */
   | { type: 'book'; caption?: string; pages: string[] }
   /** Selector de variantes (ej: sabores) con frente y dorso. */
@@ -84,6 +93,8 @@ export interface Project {
 }
 
 const p = (name: string) => `/portfolio/${name}.webp`;
+const corcho = { name: 'Corcho Café & Cerveza', avatar: p('corcho-avatar') };
+const madrina = { name: 'La Madrina Apart Hotel', avatar: p('madrina-avatar') };
 
 export const projects: Project[] = [
   {
@@ -370,7 +381,32 @@ export const projects: Project[] = [
     tools: ['Illustrator', 'Photoshop'],
     gallery: [
       { type: 'image', src: p('corcho-mockup'), caption: 'Mockup' },
-      { type: 'stories', caption: 'Historias', items: [1, 2, 3, 4].map((k) => p(`corcho-h${k}`)) },
+      {
+        type: 'instagram',
+        caption: 'Posteos · deslizá los carruseles',
+        account: corcho,
+        posts: [
+          {
+            slides: [1, 2, 3, 4, 5].map((k) => p(`corcho-post-dia-${k}`)),
+            text: 'Un día entero en Corcho: del desayuno de las 8 a la pizza con cerveza de la noche.',
+          },
+          {
+            slides: [1, 2].map((k) => p(`corcho-post-after-${k}`)),
+            text: 'El after office también es en Corcho.',
+          },
+          {
+            slides: [1, 2].map((k) => p(`corcho-post-findeano-${k}`)),
+            text: '¿Dónde festejamos el cierre de año? Obvio en Corcho.',
+          },
+        ],
+      },
+      {
+        type: 'storyPlayer',
+        caption: 'Historias',
+        text: 'Una selección de las historias del mes: menú del día, promos, reservas y la vida del bar de la mañana a la noche. Tocá la pantalla para avanzar o mantenela apretada para pausar.',
+        account: corcho,
+        items: Array.from({ length: 12 }, (_, k) => p(`corcho-story-${String(k + 1).padStart(2, '0')}`)),
+      },
     ],
   },
   {
@@ -393,7 +429,41 @@ export const projects: Project[] = [
     tools: ['Illustrator', 'Photoshop'],
     gallery: [
       { type: 'image', src: p('madrina-mockup'), caption: 'Mockup' },
-      { type: 'stories', caption: 'Historias', items: [1, 2, 3, 4].map((k) => p(`madrina-h${k}`)) },
+      {
+        type: 'instagram',
+        caption: 'Carruseles · deslizá para ver todos los slides',
+        account: madrina,
+        posts: [
+          {
+            slides: [1, 2, 3, 4].map((k) => p(`madrina-post-detalles-${k}`)),
+            text: 'Hay detalles que capaz no buscabas, pero que suman cuando llegás.',
+          },
+          {
+            slides: [1, 2, 3, 4, 5].map((k) => p(`madrina-post-grupo-${k}`)),
+            text: 'Viajar en grupo también puede ser cómodo.',
+          },
+          {
+            slides: [1, 2].map((k) => p(`madrina-post-vacaciones-${k}`)),
+            text: '¿Ya pensaste dónde vas a pasar tus vacaciones?',
+          },
+        ],
+      },
+      {
+        type: 'instagram',
+        caption: 'Posteos individuales',
+        account: madrina,
+        posts: [
+          { slides: [p('madrina-post-todolisto')], text: 'Todo listo para tu estadía.' },
+          { slides: [p('madrina-post-todo')], text: 'Esto es todo lo que necesitás.' },
+        ],
+      },
+      {
+        type: 'storyPlayer',
+        caption: 'Historias',
+        text: 'Una selección de historias: la serie de aparts, promociones del fin de semana largo, beneficios para huéspedes y el cierre del mes. Tocá la pantalla para avanzar o mantenela apretada para pausar.',
+        account: madrina,
+        items: Array.from({ length: 12 }, (_, k) => p(`madrina-story-${String(k + 1).padStart(2, '0')}`)),
+      },
     ],
   },
 
