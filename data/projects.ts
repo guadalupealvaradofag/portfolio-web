@@ -279,6 +279,21 @@ export const projects: Project[] = [
         ],
       },
       { type: 'image', src: p('rango-foodtruck'), caption: 'Foodtruck' },
+      { type: 'image', src: p('rango-bolsa'), caption: 'Bolsa de envío · frente y dorso' },
+      {
+        type: 'pair',
+        items: [
+          { src: p('rango-vaso-frio-1'), caption: 'Vaso frío' },
+          { src: p('rango-vaso-frio-2'), caption: 'Vaso frío · café helado' },
+        ],
+      },
+      {
+        type: 'pair',
+        items: [
+          { src: p('rango-vaso-cafe-1'), caption: 'Vaso de café con faja' },
+          { src: p('rango-vaso-cafe-2'), caption: 'Vaso de café' },
+        ],
+      },
       {
         type: 'pair',
         items: [
