@@ -4,6 +4,8 @@ import Image from 'next/image';
 import { useRef, useState } from 'react';
 import type { GalleryBlock } from '@/data/projects';
 import Book from './Book';
+import InstagramPosts from './InstagramPosts';
+import StoryPlayer from './StoryPlayer';
 
 type Zoom = (src: string) => void;
 
@@ -169,6 +171,10 @@ export default function Gallery({ blocks, onZoom }: { blocks: GalleryBlock[]; on
             return <Flavors key={i} block={b} />;
           case 'video':
             return <Video key={i} block={b} />;
+          case 'instagram':
+            return <InstagramPosts key={i} account={b.account} posts={b.posts} caption={b.caption} onZoom={onZoom} />;
+          case 'storyPlayer':
+            return <StoryPlayer key={i} account={b.account} items={b.items} caption={b.caption} text={b.text} />;
           case 'book':
             return <Book key={i} pages={b.pages} caption={b.caption} />;
           default:
