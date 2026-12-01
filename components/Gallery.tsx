@@ -6,6 +6,7 @@ import type { GalleryBlock } from '@/data/projects';
 import Book from './Book';
 import InstagramPosts from './InstagramPosts';
 import StoryPlayer from './StoryPlayer';
+import PostPlayer from './PostPlayer';
 
 type Zoom = (src: string) => void;
 
@@ -173,6 +174,8 @@ export default function Gallery({ blocks, onZoom }: { blocks: GalleryBlock[]; on
             return <Video key={i} block={b} />;
           case 'instagram':
             return <InstagramPosts key={i} account={b.account} posts={b.posts} caption={b.caption} onZoom={onZoom} />;
+          case 'postPlayer':
+            return <PostPlayer key={i} account={b.account} posts={b.posts} caption={b.caption} text={b.text} />;
           case 'storyPlayer':
             return <StoryPlayer key={i} account={b.account} items={b.items} caption={b.caption} text={b.text} />;
           case 'book':
